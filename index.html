@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>دیارییەکی تایبەت ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg,#fff5f9,#ffdce9);
+  color: #51283a;
+}
+
+.container {
+  width: 100%;
+  max-width: 450px;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 10px 35px #d78ba933;
+  border: 1px solid #f8d0df;
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+h1 {
+  color: #c04478;
+  font-size: 26px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+.cat {
+  width: 100%;
+  max-width: 330px;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 15px;
+  margin: 10px auto;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 20px;
+  margin: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #ed6b9b;
+  color: white;
+  transition: .2s;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+.no {
+  background: #ffe5ee;
+  color: #b83e70;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.top {
+  color: #c04478;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.footer {
+  color: #b87a94;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+video {
+  width: 100%;
+  border-radius: 18px;
+  margin-top: 15px;
+  background: #222;
+}
+
+.count {
+  font-size: 55px;
+  color: #c04478;
+  font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<section class="card" id="app">
+
+<div class="top">💗 دیارییەکی تایبەت 💗</div>
+
+<img class="cat" src="images/cat-08.jpeg">
+
+<h1>سڵاو جوانەکەم ❤️</h1>
+
+<p>
+پشیلەیەک شتێکی تایبەتی بۆ تۆی هەیە...
+ئامادەی؟ 🥺
+</p>
+
+<button onclick="step(1)">
+بەڵێ، با ببینم 💝
+</button>
+
+<div class="footer">
+بە خۆشەویستی دروستکراوە ❤️
+</div>
+
+</section>
+</div>
+
+<script>
+
+const app = document.getElementById("app");
+
+let stream = null;
+
+function render(image,title,message,buttons,number) {
+
+app.innerHTML = `
+<div class="top">💗 قۆناغی ${number} 💗</div>
+
+<img class="cat" src="${image}">
+
+<h1>${title}</h1>
+
+<p>${message}</p>
+
+<div class="buttons">
+${buttons}
+</div>
+
+<div class="footer">
+🐾 پشیلەکە هێشتا شتی تری هەیە!
+</div>
+`;
+
+}
+
+// قۆناغی ١
+
+function step(n) {
+
+if(n===1) {
+
+render(
+"images/cat-08.jpeg",
+"پرسیارێکی گرنگ! 🥺",
+"وێنەیەکت بگرم؟",
+`
+<button onclick="cameraIntro()">بەڵێ ❤️</button>
+<button class="no" onclick="step(2)">نەخێر 💔</button>
+`,
+1
+);
+
+}
+
+// قۆناغی ٢
+
+if(n===2) {
+
+render(
+"images/cat-01.jpeg",
+"ئۆووووخ 😭",
+"دڵم شکاااا! من تەنها دەمویست وێنەیەکت هەبێت. دەڕازیبە؟ 🥺",
+`
+<button onclick="step(5)">باش ❤️</button>
+<button class="no" onclick="step(3)">ڕازی نابم 😤</button>
+`,
+2
+);
+
+}
+
+// قۆناغی ٣
+
+if(n===3) {
+
+render(
+"images/cat-02.jpeg",
+"بڕۆ دەرەوە! 😾",
+"بڕۆ دەرەوە لە وێبسایتەکەم!",
+`
+<button onclick="step(4)">نامڕۆم 😼</button>
+<button class="no" onclick="cameraIntro()">دەباش، وێنەکەم بگرە 📸</button>
+`,
+3
+);
+
+}
+
+// قۆناغی ٤
+
+if(n===4) {
+
+render(
+"images/cat-04.jpeg",
+"چی بێشەرمێکی تۆ؟ 😾",
+"چی بێشەرمێکی تۆ؟",
+`
+<button onclick="step(5)">من ئاوام 😎</button>
+<button class="no" onclick="step(5)">خۆت بێشەرمی 😂</button>
+`,
+4
+);
+
+}
+
+// قۆناغی ٥
+
+if(n===5) {
+
+render(
+"images/cat-03.jpeg",
+"لێت ئەدەم ها! 😤",
+"باشە، لێت ئەدەم ها ڕازیبە!",
+`
+<button onclick="step(6)">باش دەی ڕازیم 😅</button>
+`,
+5
+);
+
+}
+
+// قۆناغی ٦
+
+if(n===6) {
+
+render(
+"images/cat-05.jpeg",
+"هەی لەوە! 😏",
+"هەی لەوە خۆ ڕازی بوویت!",
+`
+<button onclick="step(7)">ئا، من ئاقڵم 😌</button>
+`,
+6
+);
+
+}
+
+// قۆناغی ٧
+
+if(n===7) {
+
+render(
+"images/cat-06.jpeg",
+"چەند جوان و ئاقڵیت! 😻",
+"چەند جوان و ئاقڵیت! دەباشە دەی وێنەکە بگرە، درەنگە!",
+`
+<button onclick="cameraIntro()">دەی، ئامادەم 📸</button>
+`,
+7
+);
+
+}
+
+}
+
+// قۆناغی کامێرا
+
+function cameraIntro() {
+
+render(
+"images/cat-08.jpeg",
+"ئامادەی؟ 🥺",
+"ئێستا ئەگەر دەتەوێت وێنەیەکت بگرم، ڕێگە بە کامێرا بدە.",
+`
+<button onclick="startCamera()">ڕێگەدان بە کامێرا 📸</button>
+<button class="no" onclick="finish()">بەبێ وێنە بەردەوام بە</button>
+`,
+"📸"
+);
+
+}
+
+// چالاککردنی کامێرا
+
+async function startCamera() {
+
+try {
+
+stream = await navigator.mediaDevices.getUserMedia({
+video: {facingMode:"user"},
+audio:false
+});
+
+app.innerHTML = `
+<h1>ئامادەبە! 😻</h1>
+<p>١ ... ٢ ... ٣ ...</p>
+<video id="camera" autoplay playsinline></video>
+<div class="count" id="count">٣</div>
+<button class="no" onclick="finish()">پاشگەزبوونەوە</button>
+`;
+
+const video = document.getElementById("camera");
+video.srcObject = stream;
+
+await video.play();
+
+let number = 3;
+
+const timer = setInterval(() => {
+
+const counter = document.getElementById("count");
+
+if(!counter) {
+clearInterval(timer);
+return;
+}
+
+counter.innerText = number;
+
+if(number === 0) {
+
+clearInterval(timer);
+
+const canvas = document.createElement("canvas");
+
+canvas.width = video.videoWidth;
+canvas.height = video.videoHeight;
+
+canvas.getContext("2d").drawImage(
+video,0,0,canvas.width,canvas.height
+);
+
+const photo = canvas.toDataURL("image/jpeg",0.9);
+
+stopCamera();
+
+showPhoto(photo);
+
+} else {
+number--;
+}
+
+},1000);
+
+} catch(error) {
+
+render(
+"images/cat-01.jpeg",
+"ئۆووخ 😿",
+"کامێرا نەکرایەوە! هیچ کێشەیەک نییە.",
+`
+<button onclick="finish()">بەردەوام بە ❤️</button>
+`,
+"📸"
+);
+
+}
+
+}
+
+// داخستنی کامێرا
+
+function stopCamera() {
+
+if(stream) {
+
+stream.getTracks().forEach(track=>track.stop());
+
+stream=null;
+
+}
+
+}
+
+// پیشاندانی وێنە
+
+function showPhoto(photo) {
+
+app.innerHTML = `
+
+<img class="cat" src="images/cat-03.jpeg">
+
+<h1>واوووووو! 😳</h1>
+
+<p>
+ئەوە چییە؟! 😻
+ئەوەندە جوانیت؟!
+</p>
+
+<img class="cat" src="${photo}">
+
+<div class="buttons">
+
+<button onclick="downloadPhoto('${photo}')">
+داگرتنی وێنە 📥
+</button>
+
+<button class="no" onclick="finish()">
+بەردەوام بە ❤️
+</button>
+
+</div>
+`;
+
+}
+
+// داگرتنی وێنە
+
+function downloadPhoto(photo) {
+
+const link = document.createElement("a");
+
+link.href = photo;
+link.download = "my-photo.jpg";
+
+link.click();
+
+}
+
+// کۆتایی و گوڵ
+
+function finish() {
+
+stopCamera();
+
+render(
+"images/cat-07.jpeg",
+"هەی لەوە خۆ ڕازی بوویت! 😂",
+"ئەم گوڵەش دیارییەکی بچووکە بۆ تۆ 🌹❤️ ئێستا دەتوانیت بڕۆیت!",
+`
+<button onclick="finalStep()">باشە 😻</button>
+`,
+8
+);
+
+}
+
+// قۆناغی ٨
+
+function finalStep() {
+
+render(
+"images/cat-08.jpeg",
+"ئەمڕ ئەکەیت! 😼",
+"هەر وایە! 😂❤️",
+`
+<button onclick="location.reload()">دووبارە یاری بکە 🔁</button>
+`,
+8
+);
+
+}
+
+window.addEventListener("pagehide",stopCamera);
+
+</script>
+
+</body>
+</html>
